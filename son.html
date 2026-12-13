@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sana Bir Sürprizim Var ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fdfbfb 100%);
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* Arka planda uçuşan kalpler */
+        .heart-bg {
+            position: fixed;
+            top: -10vh;
+            font-size: 20px;
+            animation: fall linear forwards;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        /* Ana Kart */
+        .card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(255, 105, 135, 0.25);
+            text-align: center;
+            max-width: 460px;
+            width: 100%;
+            z-index: 10;
+            transition: all 0.4s ease;
+        }
+
+        .emoji-header {
+            font-size: 60px;
+            margin-bottom: 15px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        h1 {
+            color: #d6336c;
+            font-size: 26px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        /* Butonlar - Hayır başlangıçta Evet'in tam üstünde */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            min-height: 80px;
+        }
+
+        button {
+            padding: 12px 28px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, left 0.2s ease, top 0.2s ease;
+        }
+
+        #yesBtn {
+            background: linear-gradient(45deg, #ff4d6d, #ff758f);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            --btn-scale: 0.30;
+            transform: scale(var(--btn-scale));
+            position: relative;
+            z-index: 1;
+        }
+
+        #yesBtn:hover {
+            transform: scale(calc(var(--btn-scale) * 1.08));
+        }
+
+        #noBtn {
+            background: #e9ecef;
+            color: #495057;
+            position: absolute;
+            z-index: 9999;
+            min-width: 150px;
+            transform: scale(1.20);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+        }
+
+        /* İkinci Ekran */
+        .hidden {
+            display: none !important;
+        }
+
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 20px;
+            margin-bottom: 25px;
+        }
+
+        .reason-card {
+            background: #fff0f3;
+            border: 2px solid #ffccd5;
+            border-radius: 16px;
+            padding: 15px 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #c9184a;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.15);
+        }
+
+        .reason-card.revealed {
+            background: #ff4d6d;
+            color: white;
+            border-color: #ff4d6d;
+        }
+
+        /* Tüm nedenler açılınca çıkan büyük kutlama mesajı */
+        .final-message {
+            margin: 25px 0 15px;
+            padding: 24px 16px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #ff4d6d, #c9184a);
+            color: white;
+            font-size: 32px;
+            font-weight: 800;
+            line-height: 1.3;
+            box-shadow: 0 12px 30px rgba(201, 24, 74, 0.35);
+            animation: popIn 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .love-btn {
+            background: #ff4d6d;
+            color: white;
+            width: 100%;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. EKRAN: Soru -->
+    <div class="card" id="questionScreen">
+        <div class="emoji-header">💌</div>
+        <h1>Sana Çok Önemli Bir Sorum Var...</h1>
+        <p>Hayatımın en güzel parçası olduğun için teşekkür ederim. Peki, benimle bir ömür boyu gülmeye var mısın?</p>
+        <div class="buttons">
+            <button id="yesBtn" onclick="handleYesClick()">Evet, sonsuza kadar! ❤️</button>
+            <button id="noBtn" onmouseenter="moveButton()" onclick="moveButton(event)" ontouchstart="moveButton(event)">Hayır</button>
+        </div>
+    </div>
+
+    <!-- 2. EKRAN: Sürpriz Mesaj ve Kartlar -->
+    <div class="card hidden" id="celebrationScreen">
+        <div class="emoji-header">🥰</div>
+        <h1>Seni Çok Seviyorum!</h1>
+        <p>Doğru cevabı vereceğini biliyordum! İşte seni sevmemin milyonlarca nedeninden sadece dördü (üzerlerine tıkla):</p>
+        
+        <div class="reasons-grid">
+            <div class="reason-card" onclick="reveal(this, 'Dünyanın en güzel öğretmeni, yol rehberi olman ✨')">1. Neden 👆</div>
+            <div class="reason-card" onclick="reveal(this, 'Mutluluğunun beni dünyanın en mutlu adamı yapması ❤️')">2. Neden 👆</div>
+            <div class="reason-card" onclick="reveal(this, 'Şapşik bebek gibi hareketlerin olması 🥰')">3. Neden 👆</div>
+            <div class="reason-card" onclick="reveal(this, 'Bir geceleri süt içmiyorsun yoksa tam bebeksin, baksana yine uyuyakaldın şapşikkk 🍼😴')">4. Neden 👆</div>
+        </div>
+
+        <!-- 4 kart da açılınca belirecek büyük yazı -->
+        <div id="finalMessage" class="final-message hidden">
+            Sevgililer Günün Kutlu Olsun Karıcığım ❤️
+        </div>
+
+        <button class="love-btn" onclick="burstHearts()">Kalp Gönder 💖</button>
+    </div>
+
+    <script>
+        // Arka planda sürekli düşen kalpler oluştur
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            const emojis = ['❤️', '💖', '💕', '🌸', '✨'];
+            heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+        setInterval(createHeart, 400);
+
+        // Ekran sınırları içinde kalan büyük kaçan "Hayır" butonu
+        function moveButton(event) {
+            if (event) event.preventDefault();
+            
+            const noBtn = document.getElementById('noBtn');
+
+            // Kartın dışına (body'ye) taşı ki tüm ekranda özgürce hareket edebilsin
+            if (noBtn.parentElement !== document.body) {
+                const startRect = noBtn.getBoundingClientRect();
+                document.body.appendChild(noBtn);
+                noBtn.style.position = 'fixed';
+                noBtn.style.left = startRect.left + 'px';
+                noBtn.style.top = startRect.top + 'px';
+                noBtn.offsetHeight; // Tarayıcıya mevcut konumu kaydettir
+            }
+
+            const padding = 24;
+            const viewportWidth = window.innerWidth;
+            const viewportHeight = window.innerHeight;
+            const rect = noBtn.getBoundingClientRect();
+
+            // scale(1.20) nedeniyle oluşan dışa taşma payını hesapla
+            const extraX = (rect.width - noBtn.offsetWidth) / 2;
+            const extraY = (rect.height - noBtn.offsetHeight) / 2;
+
+            const minX = padding + extraX;
+            const minY = padding + extraY;
+            const maxX = Math.max(minX, viewportWidth - noBtn.offsetWidth - padding - extraX);
+            const maxY = Math.max(minY, viewportHeight - noBtn.offsetHeight - padding - extraY);
+
+            const randomX = Math.floor(Math.random() * (maxX - minX + 1)) + minX;
+            const randomY = Math.floor(Math.random() * (maxY - minY + 1)) + minY;
+
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // "Evet" butonuna tıklama aşamaları (0.30'dan başlayıp 0.90'a büyür)
+        let yesStep = 0;
+        const yesStages = [
+            { text: "Ölüm ayırana kadar mı? 🥺", scale: 0.50 },
+            { text: "Ben kör kalsam da mı? 🙈", scale: 0.70 },
+            { text: "Söz sayıyorum artık! 💍", scale: 0.90 }
+        ];
+
+        function handleYesClick() {
+            const yesBtn = document.getElementById('yesBtn');
+
+            if (yesStep < yesStages.length) {
+                yesBtn.innerText = yesStages[yesStep].text;
+                yesBtn.style.setProperty('--btn-scale', yesStages[yesStep].scale);
+                yesStep++;
+            } else {
+                document.getElementById('questionScreen').classList.add('hidden');
+                document.getElementById('noBtn').style.display = 'none';
+                document.getElementById('celebrationScreen').classList.remove('hidden');
+                burstHearts();
+            }
+        }
+
+        // Neden kartlarını açma ve 4'ü de açılınca büyük mesajı gösterme
+        let finalShown = false;
+        function reveal(element, text) {
+            element.innerText = text;
+            element.classList.add('revealed');
+
+            const revealedCount = document.querySelectorAll('.reason-card.revealed').length;
+            if (revealedCount === 4 && !finalShown) {
+                finalShown = true;
+                const finalMsg = document.getElementById('finalMessage');
+                finalMsg.classList.remove('hidden');
+                finalMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                burstHearts();
+                setTimeout(burstHearts, 500);
+            }
+        }
+
+        // Kalp yağmuru patlatma
+        function burstHearts() {
+            for (let i = 0; i < 25; i++) {
+                setTimeout(createHeart, i * 60);
+            }
+        }
+    </script>
+</body>
+</html>
